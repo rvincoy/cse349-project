@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %></title>
     <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/actionitem.css">
     <% if (NODE_ENV.includes('dev')) { %>
     <script>
         // Get the current hostname and port from the browser
@@ -39,8 +40,8 @@
                         <li><a href="/addpriority">Add Priority</a></li>                    
                         <li><a href="/addstatus">Add Status</a></li>                    
                         <li><a href="/addgroupmeeting">Add Group/Meeting</a></li>                    
-                        <li><a href="/addactionitem">Add Action Item</a></li>
                     <% } %>
+                    <li><a href="/actionitems">Add Action Item</a></li>
                     <li><a href="/logout">Logout</a></li>
                 <% } %>
                 <!-- Only visible when NOT logged in -->

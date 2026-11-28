@@ -4,6 +4,7 @@ import contactRoutes from './forms/contact.js';
 import priorityRoutes from './forms/priority.js';
 import statusRoutes from './forms/status.js';
 import groupMeetingRoutes from './forms/groupmeeting.js';
+import actionItemsRoutes from './forms/actionitems.js';
 import registrationRoutes from './forms/registration.js';
 import loginRoutes from './forms/login.js';
 import { processLogout, showDashboard } from './forms/login.js';
@@ -58,5 +59,7 @@ router.get('/test-error', testErrorPage);
 
 router.get('/users', requireLogin, requireAdmin, showPromoteUserForm);
 router.use(usersRoutes);
+
+router.use('/actionitems', requireLogin, actionItemsRoutes);
 
 export default router;

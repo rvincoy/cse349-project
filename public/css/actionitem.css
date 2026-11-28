@@ -1,0 +1,85 @@
+/* Action Item creation form */
+.actionitem-form {
+    width: 100%;
+    max-width: 850px;
+    margin: 20px 0;
+    padding: 25px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Form heading */
+.actionitem-form h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 10px;
+}
+
+/* Individual fields */
+.actionitem-form .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Description spans both columns */
+.actionitem-form .description {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+.actionitem-form label {
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* Input fields */
+.actionitem-form input,
+.actionitem-form select,
+.actionitem-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+/* Description */
+.actionitem-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Button spans both columns */
+.actionitem-form .form-button {
+    grid-column: 1 / -1;
+}
+
+.actionitem-form button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #312F2F;
+    color: white;
+    cursor: pointer;
+}
+
+.actionitem-form button:hover {
+    background-color: #A44A3F;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 600px) {
+    .actionitem-form {
+        grid-template-columns: 1fr;
+    }
+
+    .actionitem-form .description,
+    .actionitem-form .form-button {
+        grid-column: 1;
+    }
+}

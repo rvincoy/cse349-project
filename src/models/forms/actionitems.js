@@ -1,0 +1,60 @@
+import db from '../db.js';
+
+const getAllGroupMeetings = async () => {
+    const result = await db.query('SELECT groupmeeting FROM aigroupmeetings ORDER BY groupmeeting ASC');
+    return result.rows;
+};
+
+const getAllAssignees = async () => {
+    const result = await db.query('SELECT email FROM usersfp ORDER BY email ASC');
+    return result.rows;
+}
+
+const getAllStatuses = async () => {
+    const result = await db.query('SELECT status FROM aistatus ORDER BY status ASC');
+    return result.rows;
+}
+
+const getAllPriorities = async () => {
+    const result = await db.query('SELECT priority FROM aipriority ORDER BY priority ASC');
+    return result.rows;
+}
+
+const getActionItemsByGroupMeeting = async (groupmeeting) => {
+    const result = await db.query('SELECT * FROM actionitems WHERE groupmeeting = $1 ORDER BY id ASC', [groupmeeting]);
+    return result.rows;
+}
+
+const createActionItem = async (actionitem) => {
+    const { groupmeeting, description, duedate, assignee, status, priority, createdby } = actionitem;
+    const query = `
+        INSERT INTO actionitems (groupmeeting, description, duedate, assignee, status, priority, createdby)
+        VALUES ($1, $2, $3, $4, $5, $6, $7)
+        RETURNING *
+    `;
+    const result = await db.query(query, [groupmeeting, description, duedate, assignee, status, priority, createdby]);
+    return result.rows[0];
+};
+
+const updateActionItem = async (actionitem) => {
+    const { id, groupmeeting, description, duedate, assignee, status, priority } = actionitem;
+
+    const query = `
+        UPDATE actionitems
+        SET
+            groupmeeting = $2,
+            description = $3,
+            duedate = $4,
+            assignee = $5,
+            status = $6,
+            priority = $7
+        WHERE id = $1
+        RETURNING *
+    `;
+
+    const result = await db.query(query, [ id, groupmeeting, description, duedate, assignee, status, priority]);
+    return result.rows[0];
+};
+
+export { getAllGroupMeetings, getAllAssignees, getAllStatuses, getAllPriorities, 
+    getActionItemsByGroupMeeting, createActionItem, updateActionItem };

@@ -1,0 +1,214 @@
+
+<%- include('../../partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+    <p>
+        Create or edit a new action item by filling out the form below.
+    </p>
+    <!-- SELECT GROUP / MEETING -->
+    <section>
+        <h2>Select Group / Meeting</h2>
+        <form action="/actionitems" method="GET">
+            <label for="groupmeeting">Group/Meeting:</label>
+            <select id="groupmeeting" name="groupmeeting" onchange="this.form.submit()" required>
+                <option value="">Select a Group/Meeting</option>
+                <% groupmeetings.forEach(groupmeeting => { %>
+                    <option
+                        value="<%= groupmeeting.groupmeeting %>"
+                        <%= selectedGroupMeeting === groupmeeting.groupmeeting
+                            ? 'selected' : '' %>
+                    >
+                        <%= groupmeeting.groupmeeting %>
+                    </option>
+                <% }); %>
+            </select>
+        </form>
+    </section>
+    <% if (selectedGroupMeeting) { %>
+        <!-- CREATE NEW ACTION ITEM -->
+        <section>
+            <h2>Create New Action Item</h2>
+            <form action="/actionitems/create" method="POST" class="actionitem-form">
+                <input type="hidden" name="groupmeeting" value="<%= selectedGroupMeeting %>">
+                <!-- DESCRIPTION -->
+                <div class="form-group description">
+                    <label for="description">
+                        Action Item Description:
+                    </label>
+                    <textarea id="description" name="description" rows="4" required placeholder="Enter action item description"></textarea>
+                </div>
+                <!-- DUE DATE -->
+                <div class="form-group">
+                    <label for="duedate">Due Date:</label>
+                    <input type="date" id="duedate" name="duedate" required>
+                </div>
+                <!-- ASSIGNEE -->
+                <div class="form-group">
+                    <label for="assignee">Select Assignee:</label>
+                    <select id="assignee" name="assignee" required>
+                        <option value="">Select an Assignee</option>
+                        <% assignees.forEach(assignee => { %>
+                            <option value="<%= assignee.email %>">
+                                <%= assignee.email %>
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+                <!-- STATUS -->
+                <div class="form-group">
+                    <label for="status">Select Status:</label>
+                    <select id="status" name="status" required>
+                        <option value="">Select a Status</option>
+                        <% statuses.forEach(status => { %>
+                            <option value="<%= status.status %>">
+                                <%= status.status %>
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+                <!-- PRIORITY -->
+                <div class="form-group">
+                    <label for="priority">Select Priority:</label>
+                    <select id="priority" name="priority" required>
+                        <option value="">Select a Priority</option>
+                        <% priorities.forEach(priority => { %>
+                            <option value="<%= priority.priority %>">
+                                <%= priority.priority %>
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+                <!-- CREATE BUTTON -->
+                 <div class="form-button">
+                    <button type="submit">
+                        Create Action Item
+                    </button>
+                </div>
+            </form>
+        </section>
+        <!-- ACTION ITEMS TABLE -->
+        <section>
+            <h2>Action Items</h2>
+            <% if (actionItems && actionItems.length > 0) { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Created By</th>
+                            <th>Description</th>
+                            <th>Due Date</th>
+                            <th>Assignee</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Group/Meeting</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% actionItems.forEach(item => { %>
+                            <%
+                                const canUpdate =
+                                    userEmail === item.createdby ||
+                                    userEmail === item.assignee;
+
+                                const formattedDate = item.duedate
+                                    ? new Date(item.duedate)
+                                        .toISOString().split('T')[0]
+                                    : '';
+
+                                const formId = `update-form-${item.id}`;
+                            %>
+                            <tr>
+                                <form id="<%= item.id %>" action="/actionitems/update" method="POST">
+                                    <input type="hidden" name="id" value="<%= item.id %>">
+                                    <td>
+                                        <%= item.createdby %>
+                                    </td>
+                                    <td>
+                                        <% if (canUpdate) { %>
+                                            <textarea name="description" rows="3" required><%= item.description %></textarea>
+                                        <% } else { %>
+                                            <%= item.description %>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (canUpdate) { %>
+                                            <input type="date" name="duedate" value="<%= formattedDate %>" required>
+                                        <% } else { %>
+                                            <%= formattedDate || 'Not Set' %>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (canUpdate) { %>
+                                            <select name="assignee" required>
+                                                <% assignees.forEach(assignee => { %>
+                                                    <option value="<%= assignee.email %>" <%= item.assignee === assignee.email ? 'selected' : '' %>>
+                                                        <%= assignee.email %>
+                                                    </option>
+                                                <% }); %>
+                                            </select>
+                                        <% } else { %>
+                                            <%= item.assignee %>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (canUpdate) { %>
+                                            <select name="status" required>
+                                                <% statuses.forEach(status => { %>
+                                                    <option value="<%= status.status %>" <%= item.status === status.status ? 'selected' : '' %>>
+                                                        <%= status.status %>
+                                                    </option>
+                                                <% }); %>
+                                            </select>
+                                        <% } else { %>
+                                            <%= item.status %>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (canUpdate) { %>
+                                            <select name="priority" required>
+                                                <% priorities.forEach(priority => { %>
+                                                    <option value="<%= priority.priority %>" <%= item.priority === priority.priority ? 'selected' : '' %>>
+                                                        <%= priority.priority %>
+                                                    </option>
+                                                <% }); %>
+                                            </select>
+                                        <% } else { %>
+                                            <%= item.priority %>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (canUpdate) { %>
+                                            <select name="groupmeeting" required>
+                                                <% groupmeetings.forEach(groupmeeting => { %>
+                                                    <option value="<%= groupmeeting.groupmeeting %>" <%= item.groupmeeting === groupmeeting.groupmeeting ? 'selected' : '' %>>
+                                                        <%= groupmeeting.groupmeeting %>
+                                                    </option>
+                                                <% }); %>
+                                            </select>
+                                        <% } else { %>
+                                            <%= item.groupmeeting %>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (canUpdate) { %>
+                                            <button type="submit">Update</button>
+                                        <% } %>
+                                    </td>
+                                </form>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } else { %>
+                <p class="no-responses">
+                    No action items found for this group or meeting.
+                </p>
+            <% } %>
+        </section>
+    <% } else { %>
+        <p>
+            Please select a Group/Meeting to view or create action items.
+        </p>
+    <% } %>
+</main>
+<%- include('../../partials/footer') %>
