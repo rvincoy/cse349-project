@@ -5,14 +5,14 @@ const getCurrentGreeting = () => {
     const currentHour = new Date().getHours();
 
     if (currentHour < 12) {
-        return 'Good Morning!';
+        return 'Good Morning';
     }
 
     if (currentHour < 18) {
-        return 'Good Afternoon!';
+        return 'Good Afternoon';
     }
 
-    return 'Good Evening!';
+    return 'Good Evening';
 };
 
 /**
@@ -30,7 +30,7 @@ const addLocalVariables = (req, res, next) => {
     res.locals.queryParams = { ...req.query };
 
     // Set greeting based on time of day
-    res.locals.greeting = `<p>${getCurrentGreeting()}</p>`;
+    res.locals.greeting = `${getCurrentGreeting()}`;
 
     // Randomly assign a theme class to the body
     const themes = ['blue-theme', 'green-theme', 'red-theme'];
@@ -44,6 +44,7 @@ const addLocalVariables = (req, res, next) => {
     }
 
     res.locals.userRole = req.session?.user?.role || 'user';
+    res.locals.email = req.session?.user?.email || '';
 
     // Continue to the next middleware or route handler
     next();
