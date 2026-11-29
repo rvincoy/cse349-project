@@ -1,5 +1,4 @@
-# cse340-finalproject
-Final project for CSE340
+# Final project for CSE340
 
 Action Item Tracking Tool
 
