@@ -83,3 +83,65 @@
         grid-column: 1;
     }
 }
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+}
+
+.description-column {
+    min-width: 350px;
+    width: 35%;
+}
+
+.description-column textarea {
+    width: 100%;
+    min-width: 300px;
+    min-height: 80px;
+    box-sizing: border-box;
+    resize: vertical;
+    padding: 8px;
+    font-size: 1rem;
+}
+
+.response-item {
+    border: 1px solid black;
+    width:30%;
+}
+
+.addpriority-form .form-group, .addstatus-form .form-group, .addgroupmeeting-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    padding: 12px;
+    margin-bottom: 15px;
+    background-color: white;
+}
+
+.addpriority-form label, .addstatus-form label, .addgroupmeeting-form label {
+    font-weight: bold;
+}
+
+.addpriority-form input, .addstatus-form input, .addgroupmeeting-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+.addpriority-form button, .addstatus-form button, .addgroupmeeting-form button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #312F2F;
+    color: white;
+    cursor: pointer;
+}
+
+.addpriority-form button:hover, .addstatus-form button:hover, .addgroupmeeting-form button:hover {
+    background-color: #A44A3F;
+}
