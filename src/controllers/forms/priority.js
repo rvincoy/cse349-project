@@ -77,7 +77,7 @@ router.post(
             .withMessage('Priority is required.')
             .isLength({ min: 2 })
             .withMessage('Priority must be at least 2 characters.')
-    ],
+    ], requireAdmin,
     handleAddPriority
 );
 

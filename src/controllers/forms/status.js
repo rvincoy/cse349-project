@@ -77,7 +77,7 @@ router.post(
             .withMessage('Status is required.')
             .isLength({ min: 2 })
             .withMessage('Status must be at least 2 characters.')
-    ],
+    ], requireAdmin,
     handleAddStatus
 );
 

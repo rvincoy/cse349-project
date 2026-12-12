@@ -77,7 +77,7 @@ router.post(
             .withMessage('Group/Meeting is required.')
             .isLength({ min: 2 })
             .withMessage('Group/Meeting must be at least 2 characters.')
-    ],
+    ], requireAdmin,
     handleAddGroupMeeting
 );
 
