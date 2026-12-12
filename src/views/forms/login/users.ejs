@@ -18,29 +18,29 @@
                         <% if (user.role === 'user') { %>
                             <form action="/users/promote/<%= user.id %>"
                                 method="POST">
-                                <button type="submit" style="background-color: palegreen;">Promote to Admin</button>
+                                <button type="submit" style="background-color: palegreen; width: 200px;">Promote to Admin</button>
                             </form>
                             <form action="/users/promote-manager/<%= user.id %>"
                                 method="POST">
-                                <button type="submit" style="background-color: lightblue;">Promote to Manager</button>
+                                <button type="submit" style="background-color: lightblue; width: 200px;">Promote to Manager</button>
                             </form>
                         <% } else if (user.role === 'admin') { %>
                             <form action="/users/demote/<%= user.id %>"
                                 method="POST">
-                                <button type="submit" style="background-color: yellow;">Demote to User</button>
+                                <button type="submit" style="background-color: yellow; width: 200px;">Demote to User</button>
                             </form>
                             <form action="/users/promote-manager/<%= user.id %>"
                                 method="POST">
-                                <button type="submit" style="background-color: lightcoral;">Demote to Manager</button>
+                                <button type="submit" style="background-color: lightcoral; width: 200px;">Demote to Manager</button>
                             </form>
                         <% } else { %>
                             <form action="/users/demote-manager/<%= user.id %>"
                                 method="POST">
-                                <button type="submit" style="background-color: lightcoral;">Demote to User</button>
+                                <button type="submit" style="background-color: lightcoral; width: 200px;">Demote to User</button>
                             </form>
                             <form action="/users/promote/<%= user.id %>"
                                 method="POST">
-                                <button type="submit" style="background-color: palegreen;">Promote to Admin</button>
+                                <button type="submit" style="background-color: palegreen; width: 200px;">Promote to Admin</button>
                             </form>
                         <% } %>
                     </td>

@@ -1,5 +1,5 @@
 import { getAllUsers } from '../../models/forms/registration.js';
-import { promoteUserToAdmin, demoteUserFromAdmin } from '../../models/forms/users.js';
+import { promoteUserToAdmin, demoteUserFromAdmin, promoteUserToManager, demoteUserFromManager } from '../../models/forms/users.js';
 import { Router } from 'express';
 
 const router = Router();
@@ -21,7 +21,7 @@ const handlePromoteUserToAdmin = async (req, res, next) => {
             console.error('No user found with ID:', id);
             return res.status(404).send('User not found');
         }
-
+        res.locals.userRole = 'admin';
         res.redirect('/users');
 
     } catch (error) {
@@ -44,7 +44,7 @@ const handlePromoteUserToManager = async (req, res, next) => {
             console.error('No user found with ID:', id);
             return res.status(404).send('User not found');
         }
-
+        res.locals.userRole = 'manager';
         res.redirect('/users');
 
     } catch (error) {
@@ -67,7 +67,7 @@ const handleDemoteUserFromAdmin = async (req, res, next) => {
             console.error('No user found with ID:', id);
             return res.status(404).send('User not found');
         }
-
+        res.locals.userRole = 'user';
         res.redirect('/users');
 
     } catch (error) {
@@ -90,7 +90,7 @@ const handleDemoteUserFromManager = async (req, res, next) => {
             console.error('No user found with ID:', id);
             return res.status(404).send('User not found');
         }
-
+        res.locals.userRole = 'user';
         res.redirect('/users');
 
     } catch (error) {
