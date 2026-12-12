@@ -141,7 +141,8 @@ const showDashboard = (req, res) => {
 
     // TODO: Render the dashboard view (dashboard)
     // TODO: Pass title: 'Dashboard', user, and sessionData to template
-    res.render('forms/login/dashboard', { title: 'Dashboard', user, sessionData });
+    //res.render('forms/login/dashboard', { title: 'Dashboard', user, sessionData });
+    res.render('home', { title: 'Home' });
 };
 
 

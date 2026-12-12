@@ -7,7 +7,7 @@ const router = Router();
 /**
  * Promote a user to administrator.
  */
-const handlePromoteUser = async (req, res, next) => {
+const handlePromoteUserToAdmin = async (req, res, next) => {
     try {
         const id = req.params.id;
 
@@ -30,13 +30,59 @@ const handlePromoteUser = async (req, res, next) => {
     }
 };
 
-const handleDemoteUser = async (req, res, next) => {
+const handlePromoteUserToManager = async (req, res, next) => {
+    try {
+        const id = req.params.id;
+
+        console.log('Promoting user:', id);
+
+        const updatedUser = await promoteUserToManager(id);
+
+        console.log('Database update result:', updatedUser);
+
+        if (!updatedUser) {
+            console.error('No user found with ID:', id);
+            return res.status(404).send('User not found');
+        }
+
+        res.redirect('/users');
+
+    } catch (error) {
+        console.error('Error promoting user:', error);
+        next(error);
+    }
+};
+
+const handleDemoteUserFromAdmin = async (req, res, next) => {
     try {
         const id = req.params.id;
 
         console.log('Demoting user:', id);
 
         const updatedUser = await demoteUserFromAdmin(id);
+
+        console.log('Database update result:', updatedUser);
+
+        if (!updatedUser) {
+            console.error('No user found with ID:', id);
+            return res.status(404).send('User not found');
+        }
+
+        res.redirect('/users');
+
+    } catch (error) {
+        console.error('Error demoting user:', error);
+        next(error);
+    }
+};
+
+const handleDemoteUserFromManager = async (req, res, next) => {
+    try {
+        const id = req.params.id;
+
+        console.log('Demoting user:', id);
+
+        const updatedUser = await demoteUserFromManager(id);
 
         console.log('Database update result:', updatedUser);
 
@@ -85,8 +131,10 @@ const showPromoteUserForm = async (req, res) => {
 };
 
 // Routes
-router.post('/users/promote/:id', requireAdmin, handlePromoteUser);
-router.post('/users/demote/:id', requireAdmin, handleDemoteUser);
+router.post('/users/promote/:id', requireAdmin, handlePromoteUserToAdmin);
+router.post('/users/demote/:id', requireAdmin, handleDemoteUserFromAdmin);
+router.post('/users/promote-manager/:id', requireAdmin, handlePromoteUserToManager);
+router.post('/users/demote-manager/:id', requireAdmin, handleDemoteUserFromManager);
 
 // Export router as default, and specific functions for root-level routes
 export default router;
