@@ -58,7 +58,8 @@ router.post('/create', requireLogin, async (req, res) => {
 router.post('/update', requireLogin, async (req, res) => {
     try {
         const { id, groupmeeting, description, duedate, assignee, status, priority } = req.body;
-        const updatedItem = await updateActionItem({ id, groupmeeting, description, duedate, assignee, status, priority });
+        const createdby = req.session.user.email;
+        const updatedItem = await updateActionItem({ id, groupmeeting, description, duedate, assignee, status, priority, createdby });
         if (!updatedItem) {
             return res.status(403).send('Forbidden: You are not authorized to update this action item.');
         }

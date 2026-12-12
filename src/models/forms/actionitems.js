@@ -26,7 +26,7 @@ const getActionItemsByGroupMeeting = async (groupmeeting) => {
 }
 
 const createActionItem = async (actionitem) => {
-    const { groupmeeting, description, duedate, assignee, status, priority, createdby } = actionitem;
+    const { groupmeeting, description, duedate, assignee, status, priority, createdby} = actionitem;
     const query = `
         INSERT INTO actionitems (groupmeeting, description, duedate, assignee, status, priority, createdby)
         VALUES ($1, $2, $3, $4, $5, $6, $7)
@@ -37,7 +37,7 @@ const createActionItem = async (actionitem) => {
 };
 
 const updateActionItem = async (actionitem) => {
-    const { id, groupmeeting, description, duedate, assignee, status, priority } = actionitem;
+    const { id, groupmeeting, description, duedate, assignee, status, priority, createdby } = actionitem;
 
     const query = `
         UPDATE actionitems
@@ -48,11 +48,11 @@ const updateActionItem = async (actionitem) => {
             assignee = $5,
             status = $6,
             priority = $7
-        WHERE id = $1
+        WHERE id = $1 and (createdby = $8 OR assignee = $8)
         RETURNING *
     `;
 
-    const result = await db.query(query, [ id, groupmeeting, description, duedate, assignee, status, priority]);
+    const result = await db.query(query, [ id, groupmeeting, description, duedate, assignee, status, priority, createdby]);
     return result.rows[0];
 };
 
