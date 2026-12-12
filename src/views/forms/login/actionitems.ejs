@@ -101,6 +101,8 @@
                             <th>Status</th>
                             <th>Priority</th>
                             <th>Group/Meeting</th>
+                            <th>Update</th>
+                            <th>Delete</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -195,6 +197,13 @@
                                         <% } %>
                                     </td>
                                 </form>
+                                <td>
+                                    <% if (canUpdate) { %>
+                                        <form action="/actionitems/delete/<%= item.id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this action item?');">
+                                            <button type="submit">Delete</button>
+                                        </form>
+                                    <% } %>
+                                </td>
                             </tr>
                         <% }); %>
                     </tbody>

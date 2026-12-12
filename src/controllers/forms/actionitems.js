@@ -6,6 +6,7 @@ import {
     getAllStatuses,
     getAllPriorities,
     getActionItemsByGroupMeeting,
+    deleteActionItem,
     updateActionItem
 } from '../../models/forms/actionitems.js';
 import { requireLogin } from '../../middleware/auth.js';
@@ -66,6 +67,21 @@ router.post('/update', requireLogin, async (req, res) => {
         res.redirect('/actionitems/?groupmeeting=' + encodeURIComponent(groupmeeting));
     } catch (error) {
         console.error('Error updating action item:', error);
+        res.status(500).send('Internal Server Error');
+    }
+});
+
+router.post('/delete/:id', requireLogin, async (req, res) => {
+    try {
+        const { id } = req.params;
+        const userEmail = req.session.user.email;
+        const deletedItem = await deleteActionItem(id, userEmail);
+        if (!deletedItem) {
+            return res.status(403).send('Forbidden: You are not authorized to delete this action item.');
+        }
+        res.redirect('/actionitems/?groupmeeting=' + encodeURIComponent(deletedItem.groupmeeting));
+    } catch (error) {
+        console.error('Error deleting action item:', error);
         res.status(500).send('Internal Server Error');
     }
 });

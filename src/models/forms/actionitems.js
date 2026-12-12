@@ -36,6 +36,11 @@ const createActionItem = async (actionitem) => {
     return result.rows[0];
 };
 
+const deleteActionItem = async (id, userEmail) => {
+    const result = await db.query('DELETE FROM actionitems WHERE id = $1 AND (createdby = $2 OR assignee = $2) RETURNING *', [id, userEmail]);
+    return result.rows[0];
+};
+
 const updateActionItem = async (actionitem) => {
     const { id, groupmeeting, description, duedate, assignee, status, priority, createdby } = actionitem;
 
@@ -57,4 +62,4 @@ const updateActionItem = async (actionitem) => {
 };
 
 export { getAllGroupMeetings, getAllAssignees, getAllStatuses, getAllPriorities, 
-    getActionItemsByGroupMeeting, createActionItem, updateActionItem };
+    getActionItemsByGroupMeeting, createActionItem, updateActionItem, deleteActionItem };
