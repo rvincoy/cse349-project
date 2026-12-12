@@ -1,4 +1,3 @@
-// TODO: Add import statements for controllers and middleware
 import { homePage, aboutPage, testErrorPage } from './index.js';
 import contactRoutes from './forms/contact.js';
 import priorityRoutes from './forms/priority.js';
@@ -16,7 +15,6 @@ import { Router } from 'express';
 // Create a new router instance
 const router = Router();
 
-// TODO: Add route definitions
 // Home and basic pages
 router.get('/', homePage);
 router.get('/about', aboutPage);
@@ -53,9 +51,6 @@ router.use('/login', loginRoutes);
 // Authentication-related routes at root level
 router.get('/logout', processLogout);
 router.get('/dashboard', requireLogin, showDashboard);
-
-// Route to trigger a test error
-router.get('/test-error', testErrorPage);
 
 router.get('/users', requireLogin, requireAdmin, showPromoteUserForm);
 router.use(usersRoutes);

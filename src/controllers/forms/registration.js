@@ -37,8 +37,6 @@ const registrationValidation = [
  * Display the registration form page.
  */
 const showRegistrationForm = (req, res) => {
-    // TODO: Render the registration form view (forms/registration/form)
-    // TODO: Pass title: 'User Registration' in the data object
     res.render('forms/registration/form', { title: 'User Registration' });
 };
 
@@ -50,45 +48,32 @@ const processRegistration = async (req, res) => {
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
-        // TODO: Log validation errors to console for debugging
-        // TODO: Redirect back to /register
         console.log('Validation errors:', errors.array());
         return res.redirect('/register');
     }
 
     // Extract validated data from request body
-    // TODO: Destructure name, email, password from req.body
     const { name, email, password } = req.body;
 
     try {
         // Check if email already exists in database
-        // TODO: Call emailExists(email) and store the result in a variable
         const emailExistsVar = await emailExists(email);
 
         if (emailExistsVar) {
-            // TODO: Log message: 'Email already registered'
-            // TODO: Redirect back to /register
             console.log('Email already registered:', email);
             return res.redirect('/register');
         }
 
         // Hash the password before saving to database
-        // TODO: Use bcrypt.hash(password, 10) to hash the password
-        // TODO: Store the result in a variable called hashedPassword
         const hashedPassword = await bcrypt.hash(password, 10);
 
         // Save user to database with hashed password
-        // TODO: Call saveUser(name, email, hashedPassword)
         await saveUser(name, email, hashedPassword);
 
-        // TODO: Log success message to console
-        // TODO: Redirect to /register/list to show successful registration
         // NOTE: Later when we add authentication, we'll change this to require login first
         console.log('User registered successfully:', email);
         return res.redirect('/register/list');
     } catch (error) {
-        // TODO: Log the error to console
-        // TODO: Redirect back to /register
         console.error('Error occurred while registering user:', error);
         return res.redirect('/register');
     }
@@ -102,16 +87,12 @@ const showAllUsers = async (req, res) => {
     let users = [];
 
     try {
-        // TODO: Call getAllUsers() and assign to users variable
         users = await getAllUsers();
     } catch (error) {
-        // TODO: Log the error to console
         // users remains empty array on error
         console.error('Error occurred while fetching users:', error);
     }
 
-    // TODO: Render the users list view (forms/registration/list)
-    // TODO: Pass title: 'Registered Users' and the users variable in the data object
     res.render('forms/registration/list', { title: 'Registered Users', users });
 };
 

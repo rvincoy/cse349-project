@@ -37,26 +37,19 @@ const processLogin = async (req, res) => {
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
-        // TODO: Log validation errors to console
-        // TODO: Redirect back to /login
         console.error('Validation errors:', errors.array());
         return res.redirect('/login');
     }
 
-    // TODO: Extract email and password from req.body
     const { email, password } = req.body;
 
     try {
-        // TODO: Find user by email using findUserByEmail()
-        // TODO: If not found, log "User not found" and redirect to /login
         const user = await findUserByEmail(email);
         if (!user) {
             console.error('User not found');
             return res.redirect('/login');
         }
 
-        // TODO: Verify password using verifyPassword(password, user.password)
-        // TODO: If password incorrect, log "Invalid password" and redirect to /login
         const isMatch = await verifyPassword(password, user.password);
         if (!isMatch) {
             console.error('Invalid password');
@@ -66,14 +59,10 @@ const processLogin = async (req, res) => {
         // SECURITY: Remove password from user object before storing in session
         delete user.password;
 
-        // TODO: Store user in session: req.session.user = user
-        // TODO: Redirect to /dashboard
         req.session.user = user;
         res.redirect('/dashboard');
     } catch (error) {
         // Model functions do not catch errors, so handle them here
-        // TODO: Log error to console
-        // TODO: Redirect to /login
         console.error('Error processing login:', error);
         res.redirect('/login');
     }
@@ -139,8 +128,6 @@ const showDashboard = (req, res) => {
         delete sessionData.user.password;
     }
 
-    // TODO: Render the dashboard view (dashboard)
-    // TODO: Pass title: 'Dashboard', user, and sessionData to template
     //res.render('forms/login/dashboard', { title: 'Dashboard', user, sessionData });
     res.render('home', { title: 'Home' });
 };
