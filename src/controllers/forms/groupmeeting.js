@@ -3,9 +3,10 @@ import { Router } from 'express';
 import { body, validationResult } from 'express-validator';
 import {
     createGroupMeeting,
+    deleteGroupMeeting,
     getAllGroupMeetings
 } from '../../models/forms/groupmeeting.js';
-import {requireAdmin } from './users.js';
+import {requireAdminOrManager } from './users.js';
 
 const router = Router();
 
@@ -60,10 +61,26 @@ const handleAddGroupMeeting = async (req, res) => {
     }
 };
 
+const handleDeleteGroupMeeting = async (req, res) => {
+    const groupmeeting = req.params.groupmeeting;
+
+    try {
+        const deletedGroupMeeting = await deleteGroupMeeting(groupmeeting);
+        if (!deletedGroupMeeting) {
+            return res.status(404).send('Group/Meeting not found.');
+        }
+        console.log('Group/Meeting deleted successfully');
+        res.redirect('/addgroupmeeting');
+    } catch (error) {
+        console.error('Error deleting group/meeting:', error);
+        res.status(500).send('Unable to delete group/meeting.');
+    }
+};
+
 /**
  * GET /addgroupmeeting
  */
-router.get('/', requireAdmin, showAddGroupMeetingForm);
+router.get('/', requireAdminOrManager, showAddGroupMeetingForm);
 
 /**
  * POST /addgroupmeeting
@@ -77,8 +94,13 @@ router.post(
             .withMessage('Group/Meeting is required.')
             .isLength({ min: 2 })
             .withMessage('Group/Meeting must be at least 2 characters.')
-    ], requireAdmin,
+    ], requireAdminOrManager,
     handleAddGroupMeeting
 );
+
+/**
+ * POST /deletegroupmeeting
+ */
+router.post('/delete/:groupmeeting', requireAdminOrManager, handleDeleteGroupMeeting);
 
 export default router;

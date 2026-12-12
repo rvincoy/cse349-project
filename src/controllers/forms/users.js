@@ -114,6 +114,18 @@ const requireAdmin = (req, res, next) => {
     next();
 };
 
+const requireAdminOrManager = (req, res, next) => {
+    if (!req.session?.user) {
+        return res.redirect('/login');
+    }
+
+    if (req.session.user.role !== 'admin' && req.session.user.role !== 'manager') {
+        return res.status(403).send('Access denied. Admin or Manager privileges required.');
+    }
+
+    next();
+};
+
 // Show promoteUser form
 const showPromoteUserForm = async (req, res) => {
         // Initialize users as empty array
@@ -138,4 +150,4 @@ router.post('/users/demote-manager/:id', requireAdmin, handleDemoteUserFromManag
 
 // Export router as default, and specific functions for root-level routes
 export default router;
-export { showPromoteUserForm, requireAdmin };
+export { showPromoteUserForm, requireAdmin, requireAdminOrManager };

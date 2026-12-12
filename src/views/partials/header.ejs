@@ -32,11 +32,14 @@
                 <li><a href="/contact">Contact</a></li>
                 <!-- Only visible when logged in -->
                 <% if (isLoggedIn) { %>
-                    <li><a href="/dashboard">Dashboard</a></li>
                     <li><a href="/register/list">All Users</a></li>                    
                     <li><a href="/contact/responses">Contact Responses</a></li>
                     <% if (userRole === 'admin') { %>
                         <li><a href="/users">Promote User</a></li>
+                        <li><a href="/addpriority">Add Priority</a></li>                    
+                        <li><a href="/addstatus">Add Status</a></li>                    
+                        <li><a href="/addgroupmeeting">Add Group/Meeting</a></li>    
+                    <% } else if (userRole === 'manager') { %>
                         <li><a href="/addpriority">Add Priority</a></li>                    
                         <li><a href="/addstatus">Add Status</a></li>                    
                         <li><a href="/addgroupmeeting">Add Group/Meeting</a></li>                    

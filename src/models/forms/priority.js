@@ -14,6 +14,20 @@ const createPriority = async (priority) => {
     return result.rows[0];
 };
 
+const deletePriority = async (priority) => {
+    const trimmedPriority = priority?.trim();
+    if (!trimmedPriority) {
+        throw new Error('Priority is required.');
+    }
+    const query = `
+        DELETE FROM aipriority
+        WHERE priority = $1
+        RETURNING *
+    `;
+    const result = await db.query(query, [trimmedPriority]);
+    return result.rows[0];
+};
+
 const getAllPriorities = async () => {
     const query = `
         SELECT priority
@@ -24,4 +38,4 @@ const getAllPriorities = async () => {
     return result.rows;
 };
 
-export { createPriority, getAllPriorities };
+export { createPriority, deletePriority, getAllPriorities };

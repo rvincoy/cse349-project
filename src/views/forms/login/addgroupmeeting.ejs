@@ -9,6 +9,9 @@
             <% groupmeetings.forEach(groupmeeting => { %>
                 <div class="response-item">
                     <h3 class="response-status"><%= groupmeeting.groupmeeting %></h3>
+                    <form method="POST" action="/addgroupmeeting/delete/<%= groupmeeting.groupmeeting %>" class="delete-form">
+                        <button type="submit" class="delete-button" onclick="return confirm('Are you sure you want to delete this group/meeting?');">Delete</button>
+                    </form>
                 </div>
             <% }); %>
         </div>

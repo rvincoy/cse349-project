@@ -9,6 +9,9 @@
             <% priorities.forEach(priority => { %>
                 <div class="response-item">
                     <h3 class="response-priority"><%= priority.priority %></h3>
+                        <form method="POST" action="/addpriority/delete/<%= priority.priority %>" class="delete-form">
+                        <button type="submit" class="delete-button" onclick="return confirm('Are you sure you want to delete this priority?');">Delete</button>
+                    </form>
                 </div>
             <% }); %>
         </div>

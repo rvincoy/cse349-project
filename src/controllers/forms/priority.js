@@ -3,9 +3,10 @@ import { Router } from 'express';
 import { body, validationResult } from 'express-validator';
 import {
     createPriority,
+    deletePriority,
     getAllPriorities
 } from '../../models/forms/priority.js';
-import {requireAdmin } from './users.js';
+import {requireAdminOrManager } from './users.js';
 
 const router = Router();
 
@@ -60,10 +61,26 @@ const handleAddPriority = async (req, res) => {
     }
 };
 
+const handleDeletePriority = async (req, res) => {
+    const priority = req.params.priority;
+
+    try {
+        const deletedPriority = await deletePriority(priority);
+        if (!deletedPriority) {
+            return res.status(404).send('Priority not found.');
+        }
+        console.log('Priority deleted successfully');
+        res.redirect('/addpriority');
+    } catch (error) {
+        console.error('Error deleting priority:', error);
+        res.status(500).send('Unable to delete priority.');
+    }
+};
+
 /**
  * GET /addpriority
  */
-router.get('/', requireAdmin, showAddPriorityForm);
+router.get('/', requireAdminOrManager, showAddPriorityForm);
 
 /**
  * POST /addpriority
@@ -77,8 +94,10 @@ router.post(
             .withMessage('Priority is required.')
             .isLength({ min: 2 })
             .withMessage('Priority must be at least 2 characters.')
-    ], requireAdmin,
+    ], requireAdminOrManager,
     handleAddPriority
 );
+
+router.post('/delete/:priority', requireAdminOrManager, handleDeletePriority);
 
 export default router;

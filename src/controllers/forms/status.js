@@ -3,9 +3,10 @@ import { Router } from 'express';
 import { body, validationResult } from 'express-validator';
 import {
     createStatus,
+    deleteStatus,
     getAllStatuses
 } from '../../models/forms/status.js';
-import {requireAdmin } from './users.js';
+import {requireAdminOrManager } from './users.js';
 
 const router = Router();
 
@@ -60,10 +61,26 @@ const handleAddStatus = async (req, res) => {
     }
 };
 
+const handleDeleteStatus = async (req, res) => {
+    const status = req.params.status;
+
+    try {
+        const deletedStatus = await deleteStatus(status);
+        if (!deletedStatus) {
+            return res.status(404).send('Status not found.');
+        }
+        console.log('Status deleted successfully');
+        res.redirect('/addstatus');
+    } catch (error) {
+        console.error('Error deleting status:', error);
+        res.status(500).send('Unable to delete status.');
+    }
+};
+
 /**
  * GET /addstatus
  */
-router.get('/', requireAdmin, showAddStatusForm);
+router.get('/', requireAdminOrManager, showAddStatusForm);
 
 /**
  * POST /addstatus
@@ -77,8 +94,10 @@ router.post(
             .withMessage('Status is required.')
             .isLength({ min: 2 })
             .withMessage('Status must be at least 2 characters.')
-    ], requireAdmin,
+    ], requireAdminOrManager,
     handleAddStatus
 );
+
+router.post('/delete/:status', requireAdminOrManager, handleDeleteStatus);
 
 export default router;

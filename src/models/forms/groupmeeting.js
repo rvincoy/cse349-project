@@ -14,6 +14,20 @@ const createGroupMeeting = async (groupmeeting) => {
     return result.rows[0];
 };
 
+const deleteGroupMeeting = async (groupmeeting) => {
+    const trimmedGroupMeeting = groupmeeting?.trim();
+    if (!trimmedGroupMeeting) {
+        throw new Error('Group/Meeting is required.');
+    }
+    const query = `
+        DELETE FROM aigroupmeetings
+        WHERE groupmeeting = $1
+        RETURNING *
+    `;
+    const result = await db.query(query, [trimmedGroupMeeting]);
+    return result.rows[0];
+};
+
 const getAllGroupMeetings = async () => {
     const query = `
         SELECT groupmeeting
@@ -24,4 +38,4 @@ const getAllGroupMeetings = async () => {
     return result.rows;
 };
 
-export { createGroupMeeting, getAllGroupMeetings };
+export { createGroupMeeting, deleteGroupMeeting, getAllGroupMeetings };

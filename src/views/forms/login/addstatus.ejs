@@ -9,6 +9,9 @@
             <% statuses.forEach(status => { %>
                 <div class="response-item">
                     <h3 class="response-status"><%= status.status %></h3>
+                        <form method="POST" action="/addstatus/delete/<%= status.status %>" class="delete-form">
+                        <button type="submit" class="delete-button" onclick="return confirm('Are you sure you want to delete this status?');">Delete</button>
+                    </form>
                 </div>
             <% }); %>
         </div>

@@ -14,6 +14,20 @@ const createStatus = async (status) => {
     return result.rows[0];
 };
 
+const deleteStatus = async (status) => {
+    const trimmedStatus = status?.trim();
+    if (!trimmedStatus) {
+        throw new Error('Status is required.');
+    }
+    const query = `
+        DELETE FROM aistatus
+        WHERE status = $1
+        RETURNING *
+    `;
+    const result = await db.query(query, [trimmedStatus]);
+    return result.rows[0];
+};
+
 const getAllStatuses = async () => {
     const query = `
         SELECT status
@@ -24,4 +38,4 @@ const getAllStatuses = async () => {
     return result.rows;
 };
 
-export { createStatus, getAllStatuses };
+export { createStatus, deleteStatus, getAllStatuses };
