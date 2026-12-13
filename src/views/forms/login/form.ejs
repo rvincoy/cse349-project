@@ -5,20 +5,36 @@
         Enter your email and password to access your account. Do not have an account? <a href="/register">Register here</a>.
     </p>
 
-    <form method="POST" action="/login" class="login-form">
-        <div class="form-group">>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required placeholder="Enter your email">
-        </div>
-        <div class="form-group">
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" minlength="8" required placeholder="Enter your password">
-        </div>
-        <button type="submit">Sign In</button>
+<form method="POST" action="/login" class="login-form">
+    <table class="login-table">
+        <tr>
+            <td>
+                <label for="email">Email:</label>
+            </td>
+            <td>
+                <input type="email" id="email" name="email"
+                    required placeholder="Enter your email">
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label for="password">Password:</label>
+            </td>
+            <td>
+                <input type="password" id="password" name="password"
+                    minlength="8" required placeholder="Enter your password">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="login-submit">
+                <button type="submit">Sign In</button>
+            </td>
+        </tr>
+    </table>
 
-        <div class="form-footer">
-            <p>New user? <a href="/register">Create an account</a></p>
-        </div>
-    </form>
+    <div class="form-footer">
+        <p>New user? <a href="/register">Create an account</a></p>
+    </div>
+</form>
 </main>
 <%- include('../../partials/footer') %>
