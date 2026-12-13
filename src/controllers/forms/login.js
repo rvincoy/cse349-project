@@ -60,7 +60,7 @@ const processLogin = async (req, res) => {
         delete user.password;
 
         req.session.user = user;
-        res.redirect('/dashboard');
+        res.redirect('/');
     } catch (error) {
         // Model functions do not catch errors, so handle them here
         console.error('Error processing login:', error);
