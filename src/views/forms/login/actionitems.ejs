@@ -36,7 +36,7 @@
                     <label for="description">
                         Action Item Description:
                     </label>
-                    <textarea id="description" name="description" rows="4" required placeholder="Enter action item description"></textarea>
+                    <textarea id="description" name="description" rows="4" minLength="2" required placeholder="Enter action item description"></textarea>
                 </div>
                 <!-- DUE DATE -->
                 <div class="form-group">
@@ -128,7 +128,7 @@
                                     </td>
                                     <td class="description-column">
                                         <% if (canUpdate) { %>
-                                            <textarea name="description" rows="3" required><%= item.description %></textarea>
+                                            <textarea name="description" rows="3" minLength="2" required><%= item.description %></textarea>
                                         <% } else { %>
                                             <%= item.description %>
                                         <% } %>
