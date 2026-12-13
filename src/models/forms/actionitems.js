@@ -51,13 +51,14 @@ const createActionItem = async (actionitem, userEmail) => {
 const deleteActionItem = async (id, userEmail) => {
     const deleteHistoryEntry = await db.query('DELETE FROM actionitems_history WHERE id = $1', [id]);
     const result = await db.query('DELETE FROM actionitems WHERE id = $1 AND (createdby = $2 OR assignee = $2) RETURNING *', [id, userEmail]);
+    if (result.rows.length === 0) {
+        return null;
+    }
     return result.rows[0];
 };
 
 const updateActionItem = async (actionitem, userEmail) => {
     const { id, groupmeeting, description, duedate, assignee, status, priority, createdby } = actionitem;
-    createHistoryEntry({ id, groupmeeting, description, duedate, assignee, status, priority, createdby }, userEmail);
-
     const query = `
         UPDATE actionitems
         SET
@@ -71,8 +72,13 @@ const updateActionItem = async (actionitem, userEmail) => {
         RETURNING *
     `;
 
-    const result = await db.query(query, [ id, groupmeeting, description, duedate, assignee, status, priority, createdby]);
+    const result = await db.query(query, [ id, groupmeeting, description, duedate, assignee, status, priority, userEmail ]);
+    if (result.rows.length === 0) {
+        return null;
+    }
+    createHistoryEntry({ id, groupmeeting, description, duedate, assignee, status, priority, createdby }, userEmail);
     return result.rows[0];
+
 };
 
 const getActionItemHistory = async (id) => {
