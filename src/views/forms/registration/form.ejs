@@ -1,65 +1,110 @@
+
 <%- include('../../partials/header') %>
 <main>
     <h1><%= title %></h1>
+
     <p>
-        Register for a new account by providing your information below. All fields are required and passwords must meet security requirements.
+        Register for a new account by providing your information below.
+        All fields are required and passwords must meet security requirements.
     </p>
 
     <form method="POST" action="/register" class="registration-form">
-        <!-- Name field -->
-        <div class="form-group">
-            <!-- TODO: Add label for="name" -->
-            <label for="name">Name:</label>
-             
-            <!-- TODO: Add input type="text" id="name" name="name" -->
-            <!-- TODO: Add minlength="2" and required attributes -->
-            <!-- TODO: Add appropriate placeholder text -->
-             <input type="text" id="name" name="name" minlength="2" required placeholder="Enter your full name">
-        </div>
 
-        <!-- Email field -->
-        <!-- TODO: Create form-group div -->
-        <!-- TODO: Add label for email -->
-        <!-- TODO: Add input type="email" with id, name, and required -->
-        <div class="form-group">
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required placeholder="Enter your email">
-        </div>
+        <table class="registration-table">
+            <tbody>
+                <tr>
+                    <td>
+                        <label for="name">Name:</label>
+                    </td>
+                    <td>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            minlength="2"
+                            required
+                            placeholder="Enter your full name"
+                            title="Name must contain at least 2 characters">
+                    </td>
+                </tr>
 
-        <!-- Email confirmation field -->
-        <!-- TODO: Create form-group div for emailConfirm -->
-        <!-- TODO: Should match email field structure -->
-        <!-- TODO: Use name="emailConfirm" -->
-        <div class="form-group">
-            <label for="emailConfirm">Confirm Email:</label>
-            <input type="email" id="emailConfirm" name="emailConfirm" required placeholder="Confirm your email">
-        </div>
+                <tr>
+                    <td>
+                        <label for="email">Email:</label>
+                    </td>
+                    <td>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="Enter your email"
+                            title="Enter a valid email address">
+                    </td>
+                </tr>
 
-        <!-- Password field -->
-        <!-- TODO: Create form-group div -->
-        <!-- TODO: Add label for password -->
-        <!-- TODO: Add input type="password" -->
-        <!-- TODO: Add minlength="8" and required attributes -->
-        <!-- TODO: Add pattern="(?=.*[0-9])(?=.*[!@#$%^&*]).*" for validation -->
-        <!-- TODO: Add a div with class="help-text" explaining requirements -->
-        <!-- HINT: "Must be at least 8 characters with a number and special character" -->
-        <div class="form-group">
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" minlength="8" required pattern="(?=.*[0-9])(?=.*[!@#$%^&*]).*" placeholder="Enter your password">
-            <div class="help-text">Must be at least 8 characters with a number and special character.</div>
-        </div>
+                <tr>
+                    <td>
+                        <label for="emailConfirm">Confirm Email:</label>
+                    </td>
+                    <td>
+                        <input
+                            type="email"
+                            id="emailConfirm"
+                            name="emailConfirm"
+                            required
+                            placeholder="Confirm your email"
+                            title="Please confirm your email address">
+                    </td>
+                </tr>
 
-        <!-- Password confirmation field -->
-        <!-- TODO: Similar to password field but for passwordConfirm -->
-        <!-- TODO: Use name="passwordConfirm" and appropriate label -->
-        <div class="form-group">
-            <label for="passwordConfirm">Confirm Password:</label>
-            <input type="password" id="passwordConfirm" name="passwordConfirm" minlength="8" required pattern="(?=.*[0-9])(?=.*[!@#$%^&*]).*" placeholder="Confirm your password">
-        </div>
+                <tr>
+                    <td>
+                        <label for="password">Password:</label>
+                    </td>
+                    <td>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            minlength="8"
+                            required
+                            pattern="(?=.*[0-9])(?=.*[!@#$%^&*]).*"
+                            placeholder="Enter your password"
+                            title="Password must contain at least 8 characters, one number, and one special character">
+                        <div class="help-text">
+                            Must be at least 8 characters with a number
+                            and special character (!@#$%^&*).
+                        </div>
+                    </td>
+                </tr>
 
-        <!-- Submit button -->
-        <!-- TODO: Add button type="submit" with text like "Create Account" -->
-        <button type="submit">Create Account</button>
+                <tr>
+                    <td>
+                        <label for="passwordConfirm">Confirm Password:</label>
+                    </td>
+                    <td>
+                        <input
+                            type="password"
+                            id="passwordConfirm"
+                            name="passwordConfirm"
+                            minlength="8"
+                            required
+                            pattern="(?=.*[0-9])(?=.*[!@#$%^&*]).*"
+                            placeholder="Confirm your password"
+                            title="Please confirm your password">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" class="login-submit">
+                        <button type="submit">Create Account</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
     </form>
 </main>
+
 <%- include('../../partials/footer') %>
