@@ -7,6 +7,7 @@ import {
     getAllPriorities,
     getActionItemsByGroupMeeting,
     deleteActionItem,
+    getActionItemHistory,
     updateActionItem
 } from '../../models/forms/actionitems.js';
 import { requireLogin } from '../../middleware/auth.js';
@@ -46,8 +47,8 @@ router.get('/', requireLogin, async (req, res) => {
 router.post('/create', requireLogin, async (req, res) => {
     try {
         const { groupmeeting, description, duedate, assignee, status, priority } = req.body;
-        const createdby = req.session.user.email;
-        const actionitem = await createActionItem({ groupmeeting, description, duedate, assignee, status, priority, createdby });
+        const userEmail = req.session.user.email;
+        const actionitem = await createActionItem({ groupmeeting, description, duedate, assignee, status, priority, createdby: userEmail }, userEmail);
 
         res.redirect('/actionitems/?groupmeeting=' + encodeURIComponent(groupmeeting));
     } catch (error) {
@@ -59,8 +60,8 @@ router.post('/create', requireLogin, async (req, res) => {
 router.post('/update', requireLogin, async (req, res) => {
     try {
         const { id, groupmeeting, description, duedate, assignee, status, priority } = req.body;
-        const createdby = req.session.user.email;
-        const updatedItem = await updateActionItem({ id, groupmeeting, description, duedate, assignee, status, priority, createdby });
+        const userEmail = req.session.user.email;
+        const updatedItem = await updateActionItem({ id, groupmeeting, description, duedate, assignee, status, priority, createdby: userEmail }, userEmail);
         if (!updatedItem) {
             return res.status(403).send('Forbidden: You are not authorized to update this action item.');
         }
@@ -82,6 +83,23 @@ router.post('/delete/:id', requireLogin, async (req, res) => {
         res.redirect('/actionitems/?groupmeeting=' + encodeURIComponent(deletedItem.groupmeeting));
     } catch (error) {
         console.error('Error deleting action item:', error);
+        res.status(500).send('Internal Server Error');
+    }
+});
+
+router.get('/history/:id', requireLogin, async (req, res) => {
+    try {
+        const { id } = req.params; 
+        const actionItemsHistory = await getActionItemHistory(id);
+        if (!actionItemsHistory) {
+            return res.status(404).send('Action item not found.');
+        }
+        res.render('forms/login/actionitemshistory', {
+            actionItemsHistory,
+            title: 'Action Item History'
+        });
+    } catch (error) {
+        console.error('Error fetching action item history:', error);
         res.status(500).send('Internal Server Error');
     }
 });

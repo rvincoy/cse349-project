@@ -103,6 +103,7 @@
                             <th>Group/Meeting</th>
                             <th>Update</th>
                             <th>Delete</th>
+                            <th>History</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -203,6 +204,11 @@
                                             <button type="submit">Delete</button>
                                         </form>
                                     <% } %>
+                                </td>
+                                <td>
+                                    <form action="/actionitems/history/<%= item.id %>" method="GET">
+                                        <button type="submit">View History</button>
+                                    </form>
                                 </td>
                             </tr>
                         <% }); %>

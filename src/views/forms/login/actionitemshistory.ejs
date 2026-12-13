@@ -1,0 +1,72 @@
+
+<%- include('../../partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+    <p>
+        Action Items History for Action Item ID:
+    </p>
+        <!-- ACTION ITEMS TABLE -->
+        <section>
+            <h2>Action Items History</h2>
+            <% if (actionItemsHistory && actionItemsHistory.length > 0) { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Created By</th>
+                            <th>Description</th>
+                            <th>Due Date</th>
+                            <th>Assignee</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Group/Meeting</th>
+                            <th>ID</th>
+                            <th>Changed By</th>
+                            <th>DateChanged</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% actionItemsHistory.forEach(item => { %>
+                            <tr>
+                                <td>
+                                    <%= item.createdby %>
+                                </td>
+                                <td>
+                                    <%= item.description %>
+                                </td>
+                                <td>
+                                    <%= item.duedate %>
+                                </td>
+                                <td>
+                                    <%= item.assignee %>
+                                </td>
+                                <td>
+                                    <%= item.status %>
+                                </td>
+                                <td>
+                                    <%= item.priority %>
+                                </td>
+                                <td>
+                                    <%= item.groupmeeting %>
+                                </td>
+                                <td>
+                                    <%= item.id %>
+                                </td>
+                                <td>
+                                    <%= item.changedby %>
+                                </td>
+                                <td>
+                                    <%= item.datechanged %>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } else { %>
+                <p class="no-responses">
+                    No action items found for this group or meeting.
+                </p>
+            <% } %>
+        </section>
+</main>
+<%- include('../../partials/footer') %>
