@@ -6,6 +6,7 @@ Users can register their email addresses to be able to create or assign action i
 
 Test accounts:
 Manager: user1@gmail.com
+
 User: user2@gmail.com
 
 The following is the schema in PostGre SQL: ![Schema](public/images/ERDSchemaFinalProject.JPG)
