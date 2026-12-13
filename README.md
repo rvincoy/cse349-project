@@ -6,6 +6,8 @@ Users can register their email addresses to be able to create or assign action i
 
 Test accounts:
 
+Admin: admin1@gmail.com
+
 Manager: user1@gmail.com
 
 User: user2@gmail.com
